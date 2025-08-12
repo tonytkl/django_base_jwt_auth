@@ -1,0 +1,19 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = "*"
+djangorestframework = "*"
+djangorestframework-simplejwt = "*"
+drf-nested-routers = "*"
+django-environ = "*"
+
+[dev-packages]
+black = "*"
+isort = "*"
+pre-commit = "*"
+
+[requires]
+python_version = "3.10"
