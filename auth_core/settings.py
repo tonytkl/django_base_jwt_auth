@@ -44,11 +44,17 @@ REST_FRAMEWORK = {
 }
 
 SIMPLE_JWT = {
-    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=60),
-    "SLIDING_TOKEN_REFRESH_LIFETIME": timedelta(days=1),
-    "SLIDING_TOKEN_LIFETIME": timedelta(days=30),
-    "SLIDING_TOKEN_REFRESH_LIFETIME_LATE_USER": timedelta(days=1),
-    "SLIDING_TOKEN_LIFETIME_LATE_USER": timedelta(days=30),
+    "ACCESS_TOKEN_LIFETIME": timedelta(minutes=int(env("JWT_ACCESS_TOKEN_LIFETIME"))),
+    "SLIDING_TOKEN_REFRESH_LIFETIME": timedelta(
+        days=int(env("JWT_SLIDING_TOKEN_REFRESH_LIFETIME"))
+    ),
+    "SLIDING_TOKEN_LIFETIME": timedelta(days=int(env("JWT_SLIDING_TOKEN_LIFETIME"))),
+    "SLIDING_TOKEN_REFRESH_LIFETIME_LATE_USER": timedelta(
+        days=int(env("JWT_SLIDING_TOKEN_REFRESH_LIFETIME_LATE_USER"))
+    ),
+    "SLIDING_TOKEN_LIFETIME_LATE_USER": timedelta(
+        days=int(env("JWT_SLIDING_TOKEN_LIFETIME_LATE_USER"))
+    ),
 }
 
 MIDDLEWARE = [
