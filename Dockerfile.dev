@@ -1,0 +1,33 @@
+# --- Base Image ---
+FROM python:3.10-slim
+
+# --- Environment ---
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PIPENV_VENV_IN_PROJECT=1 \
+    PYTHONPATH="/app/src"
+
+WORKDIR /app
+
+# --- Install system dependencies ---
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# --- Install Pipenv ---
+RUN pip install --no-cache-dir pipenv
+
+# Copy Pipfile (dev deps allowed)
+COPY Pipfile Pipfile.lock* /app/
+
+# Install dependencies
+RUN pipenv install --dev --system
+
+# --- Copy project code ---
+COPY manage.py /app/manage.py
+COPY src/ /app/src/
+
+EXPOSE 8000
+
+# --- Hot Reload using Django built-in runserver ---
+CMD ["python", "manage.py", "runserver", "0.0.0.0:8000"]
